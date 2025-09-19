@@ -1,0 +1,100 @@
+import React, { useState } from "react";
+
+export default function GoalBoard() {
+  const [bitGoals, setBitGoals] = useState({
+    100: false,
+    200: false,
+    400: false,
+    800: false,
+    1600: false,
+    3200: false,
+    6400: false,
+  });
+
+  const [subGoals, setSubGoals] = useState({
+    1: false,
+    2: false,
+    4: false,
+    8: false,
+    16: false,
+    32: false,
+    64: false,
+  });
+
+  const toggleBitGoal = (goal) => {
+    setBitGoals({ ...bitGoals, [goal]: !bitGoals[goal] });
+  };
+
+  const toggleSubGoal = (goal) => {
+    setSubGoals({ ...subGoals, [goal]: !subGoals[goal] });
+  };
+
+  return (
+    <div className="w-full max-w-4xl mx-auto p-6 bg-black/80 rounded-2xl shadow-2xl text-white font-bold border-4 border-purple-600">
+      <h1 className="text-3xl text-center mb-6 text-purple-400 drop-shadow-lg">
+        🏆 12 Hour Stream Goal Board 🏆
+      </h1>
+
+      {/* Bits Section */}
+      <div className="mb-8">
+        <h2 className="text-2xl mb-3 text-pink-400">💎 Bit Goals</h2>
+        <ul className="space-y-2 text-lg">
+          {Object.entries({
+            100: "I chug a beer",
+            200: "Get up and do a random dance",
+            400: "Low voice changer for 15 minutes",
+            800: "I twerk on my chair to a song",
+            1600: "Play a game of Peak blindfolded",
+            3200: "Karaoke — Chat picks the song",
+            6400: "Time to cover myself in wax",
+          }).map(([key, value]) => (
+            <li key={key}>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  checked={bitGoals[key]}
+                  onChange={() => toggleBitGoal(key)}
+                  className="w-5 h-5 accent-pink-500"
+                />
+                <span>
+                  {key} Bits → {value}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Subs Section */}
+      <div>
+        <h2 className="text-2xl mb-3 text-green-400">📦 Sub Goals</h2>
+        <p className="italic mb-3 text-yellow-300">Every Sub (gifted or normal) gets their name on my hat 🎩</p>
+        <ul className="space-y-2 text-lg">
+          {Object.entries({
+            1: "Prank call a Subway",
+            2: "30 Jumping Jacks",
+            4: "Eat 3 different Beanboozled beans",
+            8: "Plank for 30 seconds",
+            16: "40 Squats",
+            32: "Car wax… again",
+            64: "I gift 10 subs",
+          }).map(([key, value]) => (
+            <li key={key}>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  checked={subGoals[key]}
+                  onChange={() => toggleSubGoal(key)}
+                  className="w-5 h-5 accent-green-500"
+                />
+                <span>
+                  {key} Subs → {value}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
